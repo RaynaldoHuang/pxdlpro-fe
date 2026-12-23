@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/website/Reveal";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -59,16 +60,13 @@ function PlayerCarousel({ players }: PlayerCarouselProps) {
   );
   const leaveTimeoutRef = useRef<number | null>(null);
   const activePlayer = players[activeIndex];
-  const previousPlayer = players[getWrappedIndex(activeIndex - 1, players.length)];
+  const previousPlayer =
+    players[getWrappedIndex(activeIndex - 1, players.length)];
   const nextPlayer = players[getWrappedIndex(activeIndex + 1, players.length)];
   const enterAnimationClass =
-    direction === "next"
-      ? "player-enter-next"
-      : "player-enter-previous";
+    direction === "next" ? "player-enter-next" : "player-enter-previous";
   const leaveAnimationClass =
-    direction === "next"
-      ? "player-leave-next"
-      : "player-leave-previous";
+    direction === "next" ? "player-leave-next" : "player-leave-previous";
 
   useEffect(() => {
     setActiveIndex(0);
@@ -347,7 +345,7 @@ export function PlayersSection() {
       </style>
       <div className="mx-auto flex w-full max-w-[1560px] flex-col gap-6 sm:gap-8">
         <div className="grid gap-5 px-1 sm:gap-7 sm:px-0 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-          <div>
+          <Reveal>
             <p className="text-xs font-light uppercase tracking-normal text-white/55">
               Players Overview
             </p>
@@ -359,9 +357,12 @@ export function PlayersSection() {
               communities across Asia Pacific. Build your profile, expand your
               network, and grow with the game.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
+          <Reveal
+            delay={0.1}
+            className="flex flex-col gap-3 sm:flex-row lg:justify-end"
+          >
             <Select
               value={menRanking}
               onValueChange={(value) =>
@@ -372,7 +373,9 @@ export function PlayersSection() {
                 aria-label="Select men's ranking category"
                 className="h-9! w-full min-w-48 rounded-md border-0 bg-[#07503d] px-4 text-sm font-light text-white shadow-none hover:bg-[#07503d]/95 focus-visible:ring-white/25 sm:w-52 [&_svg]:text-white/70"
               >
-                <span>Men · <SelectValue /></span>
+                <span>
+                  Men · <SelectValue />
+                </span>
               </SelectTrigger>
               <SelectContent
                 position="popper"
@@ -403,7 +406,9 @@ export function PlayersSection() {
                 aria-label="Select women's ranking category"
                 className="h-9! w-full min-w-52 rounded-md border-0 bg-[#07503d] px-4 text-sm font-light text-white shadow-none hover:bg-[#07503d]/95 focus-visible:ring-white/25 sm:w-56 [&_svg]:text-white/70"
               >
-                <span>Women · <SelectValue /></span>
+                <span>
+                  Women · <SelectValue />
+                </span>
               </SelectTrigger>
               <SelectContent
                 position="popper"
@@ -423,24 +428,27 @@ export function PlayersSection() {
                 ))}
               </SelectContent>
             </Select>
-          </div>
+          </Reveal>
         </div>
 
         {hasPlayers ? (
           <div className="grid gap-3 lg:grid-cols-2">
             {activeMenPlayers.length > 0 && (
-              <PlayerCarousel players={activeMenPlayers} />
+              <Reveal>
+                <PlayerCarousel players={activeMenPlayers} />
+              </Reveal>
             )}
             {activeWomenPlayers.length > 0 && (
-              <PlayerCarousel players={activeWomenPlayers} />
+              <Reveal delay={0.1}>
+                <PlayerCarousel players={activeWomenPlayers} />
+              </Reveal>
             )}
           </div>
         ) : (
-          <div className="flex min-h-80 items-center justify-center bg-[linear-gradient(145deg,#020403_0%,#020a07_45%,#000_100%)] px-6 text-center text-sm font-light text-white/55">
+          <Reveal className="flex min-h-80 items-center justify-center bg-[linear-gradient(145deg,#020403_0%,#020a07_45%,#000_100%)] px-6 text-center text-sm font-light text-white/55">
             No players are available for this ranking yet.
-          </div>
+          </Reveal>
         )}
-
       </div>
     </section>
   );

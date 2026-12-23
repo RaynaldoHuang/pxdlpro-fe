@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/website/Reveal";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
@@ -26,14 +27,14 @@ export function ArticlesSection() {
   const latestArticles = useMemo(
     () =>
       [...(data ?? [])].sort((first, second) => {
-      const firstDate = first.published_at
-        ? new Date(first.published_at).getTime()
-        : 0;
-      const secondDate = second.published_at
-        ? new Date(second.published_at).getTime()
-        : 0;
+        const firstDate = first.published_at
+          ? new Date(first.published_at).getTime()
+          : 0;
+        const secondDate = second.published_at
+          ? new Date(second.published_at).getTime()
+          : 0;
 
-      return secondDate - firstDate;
+        return secondDate - firstDate;
       }),
     [data],
   );
@@ -60,7 +61,7 @@ export function ArticlesSection() {
   return (
     <section className="bg-black px-3 pb-8 pt-10 text-white sm:px-5 sm:py-14">
       <div className="mx-auto flex w-full max-w-[1560px] flex-col gap-8">
-        <div className="px-1 sm:px-0">
+        <Reveal className="px-1 sm:px-0">
           <p className="text-xs font-light uppercase tracking-normal text-white/55">
             Latest Articles
           </p>
@@ -77,12 +78,12 @@ export function ArticlesSection() {
               View all
             </Link>
           </div>
-        </div>
+        </Reveal>
 
         {latestArticles.length > 0 ? (
           <>
             {activeMobileArticle && (
-              <div className="sm:hidden">
+              <Reveal className="sm:hidden">
                 <ArticleCard article={activeMobileArticle} />
                 {mobileArticles.length > 1 && (
                   <div className="mt-5 flex items-center justify-center gap-3">
@@ -104,30 +105,28 @@ export function ArticlesSection() {
                     ))}
                   </div>
                 )}
-              </div>
+              </Reveal>
             )}
 
             <div className="hidden gap-3 sm:grid lg:grid-cols-3">
-              {desktopArticles.map((article) => (
-                <ArticleCard key={article.id} article={article} />
+              {desktopArticles.map((article, index) => (
+                <Reveal key={article.id} delay={index * 0.1}>
+                  <ArticleCard article={article} />
+                </Reveal>
               ))}
             </div>
           </>
         ) : (
-          <div className="flex min-h-60 items-center justify-center bg-white/5 px-6 text-center text-sm font-light text-white/55">
+          <Reveal className="flex min-h-60 items-center justify-center bg-white/5 px-6 text-center text-sm font-light text-white/55">
             No articles are available yet.
-          </div>
+          </Reveal>
         )}
       </div>
     </section>
   );
 }
 
-function ArticleCard({
-  article,
-}: {
-  article: Article;
-}) {
+function ArticleCard({ article }: { article: Article }) {
   return (
     <article className="group min-h-full">
       <Link
